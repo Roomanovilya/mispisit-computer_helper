@@ -18,8 +18,6 @@ services:
       POSTGRES_PASSWORD: computer_helper_lab3
       POSTGRES_DB: computer_helper
     volumes:
-      # PostgreSQL 18 хранит данные в подкаталоге внутри /var/lib/postgresql;
-      # монтировать нужно корень, а не старый /var/lib/postgresql/data.
       - dbdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U computer_helper -d computer_helper"]
