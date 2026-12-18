@@ -5,7 +5,7 @@ Computer Helper — система удалённой технической п�
 **Версия:** 0.0.1
 
 ## Стек
-Python 3.15.3, Django 6.1.4, Gunicorn 27.0.1
+Python 3.14.11, Django 6.0.11, Gunicorn 24.1.1
 
 ## Запуск
 
