@@ -1,7 +1,7 @@
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = "django-insecure-lab1-demo-key"
+SECRET_KEY = "django-insecure-lab2-demo-key"
 DEBUG = False
 ALLOWED_HOSTS = ["*"]
 
