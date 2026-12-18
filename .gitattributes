@@ -1,0 +1,3 @@
+# Show JetBrains project files in pull request diffs
+.idea/** -linguist-generated
+
