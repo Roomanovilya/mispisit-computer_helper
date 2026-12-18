@@ -29,15 +29,15 @@ Computer Helper — система удалённой технической п�
 
 ## Быстрая установка
 
-Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper2 \
+Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper \
 Ветка: lab7 \
-Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper2/pull/16 \
-Образ: romanovilya/mispisit-lab1:0.0.7 \
+Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper/pull/7 \
+Образ: [romanovilya/mispisit-computer_helper:0.0.7](https://hub.docker.com/r/romanovilya/mispisit-computer_helper/tags?name=0.0.7) \
 Адрес: http://localhost:8080
 
 ```text
-git clone -b lab7 https://github.com/Roomanovilya/mispisit-computer_helper2
-cd mispisit-computer_helper2
+git clone -b lab7 https://github.com/Roomanovilya/mispisit-computer_helper
+cd mispisit-computer_helper
 docker compose up -d
 ```
 

@@ -12,7 +12,7 @@ WhiteNoise 6.12.0, Bootstrap 5.3.9, Bootswatch United 5.3.8.
 
 ```bash
 cd <путь_к_репозиторию>
-docker buildx build --platform linux/amd64 -t romanovilya/mispisit-lab1:0.0.7 --push .
+docker buildx build --platform linux/amd64 -t romanovilya/mispisit-computer_helper:0.0.7 --push .
 ```
 
 Теги прошлых версий не перезаписываются. В `docker-compose.yml` строка `build` не используется:

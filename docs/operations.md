@@ -5,8 +5,8 @@
 Требуются Docker и Docker Compose. В корне проекта:
 
 ```text
-git clone -b lab7 https://github.com/Roomanovilya/mispisit-computer_helper2
-cd mispisit-computer_helper2
+git clone -b lab7 https://github.com/Roomanovilya/mispisit-computer_helper
+cd mispisit-computer_helper
 docker compose up -d
 ```
 
