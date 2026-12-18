@@ -8,7 +8,7 @@ APP_NAME = "Computer Helper"
 APP_VERSION = "0.0.4"
 
 SECRET_KEY = os.environ.get(
-    "SECRET_KEY", "django-insecure-lab1-demo-key"
+    "SECRET_KEY", "django-insecure-lab4-demo-key"
 )
 
 
