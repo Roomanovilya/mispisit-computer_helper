@@ -43,6 +43,19 @@
     </div>
 </div>
 
+<h2 class="h5 mb-3">Последнее уведомление</h2>
+<div class="alert alert-light border">
+    {% if last_event %}
+        <span class="fw-semibold">{{ last_event.message }}</span>
+        <span class="text-muted">· {{ last_event.created_at|date:"d.m.Y H:i" }}</span>
+    {% else %}
+        <span class="text-muted">Уведомлений ещё нет: сообщение появится после создания первой заявки.</span>
+    {% endif %}
+    <div class="mt-2">
+        <a class="alert-link" href="{% url 'event_list' %}">Все уведомления</a>
+    </div>
+</div>
+
 <h2 class="h5 mb-3">Что можно сделать</h2>
 <div class="list-group">
     <a class="list-group-item list-group-item-action" href="{% url 'ticket_list' %}">
@@ -50,6 +63,9 @@
     </a>
     <a class="list-group-item list-group-item-action" href="{% url 'ticket_create' %}">
         Новая заявка <span class="text-muted">— форма с проверкой темы.</span>
+    </a>
+    <a class="list-group-item list-group-item-action" href="{% url 'event_list' %}">
+        Уведомления <span class="text-muted">— сообщения о действиях в системе.</span>
     </a>
     <a class="list-group-item list-group-item-action" href="{% url 'ticket_detail' ticket_id=999999 %}">
         Пример отказа <span class="text-muted">— карточка несуществующей заявки.</span>

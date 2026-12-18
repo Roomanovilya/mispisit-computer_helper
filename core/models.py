@@ -35,3 +35,51 @@ class Ticket(models.Model):
             "В работе": "text-bg-info",
             "Решена": "text-bg-success",
         }.get(self.status, "text-bg-primary")
+
+
+class Event(models.Model):
+    """Событие системы — уведомление о действии с заявкой."""
+
+    KIND_TICKET_CREATED = "ticket_created"
+    KIND_CHOICES = [
+        (KIND_TICKET_CREATED, "Заявка создана"),
+    ]
+
+    STATUS_NEW = "новое"
+    STATUS_READ = "прочитано"
+    STATUS_CHOICES = [
+        (STATUS_NEW, "новое"),
+        (STATUS_READ, "прочитано"),
+    ]
+
+    kind = models.CharField(
+        max_length=50,
+        choices=KIND_CHOICES,
+        default=KIND_TICKET_CREATED,
+        verbose_name="Событие",
+    )
+    ticket = models.ForeignKey(
+        Ticket,
+        on_delete=models.CASCADE,
+        related_name="events",
+        verbose_name="Заявка",
+    )
+    message = models.CharField(max_length=255, verbose_name="Сообщение")
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default=STATUS_NEW,
+        verbose_name="Статус",
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="Когда")
+
+    def __str__(self):
+        return self.message
+
+    @property
+    def is_unread(self):
+        return self.status == self.STATUS_NEW
+
+    @property
+    def status_class(self):
+        return "text-bg-warning" if self.is_unread else "text-bg-secondary"
