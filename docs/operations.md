@@ -61,4 +61,4 @@ docker compose up -d
 
 Копии должны храниться вне основного тома и по возможности на другом хосте/носителе: локальная копия
 на том же сервере не поможет при потере сервера. Регулярное автоматическое копирование — задача
-[#18](https://github.com/Roomanovilya/mispisit-computer_helper2/issues/18).
+[#9](https://github.com/Roomanovilya/mispisit-computer_helper/issues/9).

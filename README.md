@@ -93,9 +93,9 @@ docker compose up -d
 
 ## Задачи на развитие
 
-- [#17 Добавить авторизацию и роли пользователей](https://github.com/Roomanovilya/mispisit-computer_helper2/issues/17)
-- [#18 Настроить автоматическое резервное копирование и проверку восстановления](https://github.com/Roomanovilya/mispisit-computer_helper2/issues/18)
-- [#19 Добавить автотесты и CI для сценария проверки](https://github.com/Roomanovilya/mispisit-computer_helper2/issues/19)
+- [#8 Добавить авторизацию и роли пользователей](https://github.com/Roomanovilya/mispisit-computer_helper/issues/8)
+- [#9 Настроить автоматическое резервное копирование и проверку восстановления](https://github.com/Roomanovilya/mispisit-computer_helper/issues/9)
+- [#10 Добавить автотесты и CI для сценария проверки](https://github.com/Roomanovilya/mispisit-computer_helper/issues/10)
 
 ## Ограничения версии
 

@@ -6,7 +6,7 @@
 - **Оператор поддержки** — просматривает все заявки, меняет их статус и читает уведомления.
 
 Сейчас обе роли работают в одном общем интерфейсе без входа; разграничение ролей вынесено в задачу
-[#17](https://github.com/Roomanovilya/mispisit-computer_helper2/issues/17).
+[#8](https://github.com/Roomanovilya/mispisit-computer_helper/issues/8).
 
 ## Главная страница
 

@@ -1,6 +1,6 @@
 # Как предложить изменение
 
-1. Опишите задачу или ошибку в [Issues](https://github.com/Roomanovilya/mispisit-computer_helper2/issues):
+1. Опишите задачу или ошибку в [Issues](https://github.com/Roomanovilya/mispisit-computer_helper/issues):
    что нужно сделать, зачем и по каким признакам будет видно, что готово.
 2. Создайте ветку от актуальной ветки `lab7` (для доработок учебного проекта) или отдельную ветку
    для исправления ошибки.
