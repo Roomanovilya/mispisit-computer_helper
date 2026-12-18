@@ -1,25 +1,23 @@
 from django.shortcuts import render, redirect
-from . import store
+from .models import Ticket
 
 def index(request):
     return render(request, "core/index.html")
 
-# Просмотр списка
 def ticket_list(request):
-    tickets = store.get_all()
+    tickets = Ticket.objects.all().order_by('-created_at')
     return render(request, "core/ticket_list.html", {"tickets": tickets})
 
-# Карточка записи
 def ticket_detail(request, ticket_id):
-    ticket = store.get_by_id(ticket_id)
-    if not ticket:
+    try:
+        ticket = Ticket.objects.get(id=ticket_id)
+        return render(request, "core/ticket_detail.html", {"ticket": ticket})
+    except Ticket.DoesNotExist:
         return render(request, "core/error.html", {
             "error_title": "Заявка не найдена",
             "error_message": f"Заявки с ID {ticket_id} не существует."
         })
-    return render(request, "core/ticket_detail.html", {"ticket": ticket})
 
-# Создание заявки + ошибка
 def ticket_create(request):
     error = None
     if request.method == "POST":
@@ -29,10 +27,10 @@ def ticket_create(request):
 
         if not title:
             error = "Заявка не создана: тема не может быть пустой."
-        elif len(title) < 3:
-            error = "Заявка не создана: тема должна содержать минимум 3 символов."
+        elif len(title) < 5:
+            error = "Заявка не создана: тема должна содержать минимум 5 символов."
         else:
-            store.add(title, description, priority)
+            Ticket.objects.create(title=title, description=description, priority=priority)
             return redirect("ticket_list")
 
     return render(request, "core/ticket_form.html", {"error": error})
