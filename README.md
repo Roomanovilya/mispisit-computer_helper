@@ -12,7 +12,7 @@ Python 3.15.3, Django 6.1.4, Gunicorn 27.0.1
 Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper \
 Ветка: lab1 \
 Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper/pull/1 \
-Образ: https://hub.docker.com/r/romanovilya/mispisit-lab1 
+Образ: https://hub.docker.com/r/romanovilya/mispisit-lab1/tags?name=0.0.1
 
 Запуск контейнера: 
 
