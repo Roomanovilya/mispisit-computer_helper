@@ -1,0 +1,77 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ app_name }}{% endblock %} — Computer Helper</title>
+    <link rel="stylesheet" href="{% static 'core/vendor/bootstrap.min.css' %}">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="{% url 'index' %}">
+            Computer Helper
+            <span class="badge text-bg-light ms-2 align-middle">версия {{ app_version }}</span>
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Переключить навигацию">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'index' %} active{% endif %}"
+                       href="{% url 'index' %}"
+                       {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'ticket_list' or request.resolver_match.url_name == 'ticket_detail' %} active{% endif %}"
+                       href="{% url 'ticket_list' %}"
+                       {% if request.resolver_match.url_name == 'ticket_list' or request.resolver_match.url_name == 'ticket_detail' %}aria-current="page"{% endif %}>Заявки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'ticket_create' %} active{% endif %}"
+                       href="{% url 'ticket_create' %}"
+                       {% if request.resolver_match.url_name == 'ticket_create' %}aria-current="page"{% endif %}>Новая заявка</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link position-relative{% if request.resolver_match.url_name == 'event_list' %} active{% endif %}"
+                       href="{% url 'event_list' %}" aria-label="Уведомления" title="Уведомления"
+                       {% if request.resolver_match.url_name == 'event_list' %}aria-current="page"{% endif %}>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                             class="align-text-bottom" viewBox="0 0 16 16" aria-hidden="true">
+                            <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2zM8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6z"/>
+                        </svg>
+                        <span class="visually-hidden">Уведомления</span>
+                        {% if unread_events %}
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">
+                            {{ unread_events }}
+                            <span class="visually-hidden">непрочитанных уведомлений</span>
+                        </span>
+                        {% endif %}
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</main>
+
+<footer class="border-top bg-white py-3">
+    <div class="container text-center text-muted small">
+        Computer Helper — система удалённой технической поддержки
+    </div>
+</footer>
+
+<script src="{% static 'core/vendor/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

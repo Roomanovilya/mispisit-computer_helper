@@ -1,0 +1,74 @@
+{% extends "core/base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Computer Helper</h1>
+<p class="lead mb-2">
+    Система удалённой технической поддержки: пользователь описывает проблему,
+    заявка попадает в базу, инженер поддержки берёт её в работу.
+</p>
+<p class="text-muted">Версия {{ app_version }} · данные хранятся в PostgreSQL</p>
+
+<div class="row g-3 my-4">
+    <div class="col-sm-4">
+        <div class="card h-100 border-0 bg-light text-center">
+            <div class="card-body">
+                <div class="fs-2 fw-bold">{{ total }}</div>
+                <div class="text-muted">заявок в базе</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card h-100 border-0 bg-light text-center">
+            <div class="card-body">
+                <div class="fs-2 fw-bold">{{ new_count }}</div>
+                <div class="text-muted">новых заявок</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card h-100 border-0 bg-light">
+            <div class="card-body">
+                <div class="text-muted small mb-1">Последняя заявка</div>
+                {% if last_ticket %}
+                    <a class="fw-semibold" href="{% url 'ticket_detail' last_ticket.id %}">
+                        №{{ last_ticket.id }} — {{ last_ticket.title }}
+                    </a>
+                {% else %}
+                    <span class="text-muted">пока нет ни одной</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Последнее уведомление</h2>
+<div class="alert alert-light border">
+    {% if last_event %}
+        <span class="fw-semibold">{{ last_event.message }}</span>
+        <span class="text-muted">· {{ last_event.created_at|date:"d.m.Y H:i" }}</span>
+    {% else %}
+        <span class="text-muted">Уведомлений ещё нет: сообщение появится после создания первой заявки.</span>
+    {% endif %}
+    <div class="mt-2">
+        <a class="alert-link" href="{% url 'event_list' %}">Все уведомления</a>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Что можно сделать</h2>
+<div class="list-group">
+    <a class="list-group-item list-group-item-action" href="{% url 'ticket_list' %}">
+        Список заявок <span class="text-muted">— все обращения из базы.</span>
+    </a>
+    <a class="list-group-item list-group-item-action" href="{% url 'ticket_create' %}">
+        Новая заявка <span class="text-muted">— форма с проверкой темы.</span>
+    </a>
+    <a class="list-group-item list-group-item-action" href="{% url 'event_list' %}">
+        Уведомления <span class="text-muted">— сообщения о действиях в системе.</span>
+    </a>
+    <a class="list-group-item list-group-item-action" href="{% url 'ticket_detail' ticket_id=999999 %}">
+        Пример отказа <span class="text-muted">— карточка несуществующей заявки.</span>
+    </a>
+</div>
+{% endblock %}
