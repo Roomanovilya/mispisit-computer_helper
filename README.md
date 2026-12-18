@@ -2,7 +2,7 @@
 
 Лабораторная работа №4 по дисциплине «Методы и средства проектирования
 информационных систем». Версия `0.0.4`: оформленный веб-интерфейс трёх функций
-работ №2–3 на Django Templates и собственном файле стилей site.css. Данные
+работ №2–3 на Django Templates и Bootstrap 5.3.9. Данные
 по-прежнему хранятся в PostgreSQL.
 
 ## Технологии
@@ -13,6 +13,7 @@
 - PostgreSQL 18
 - psycopg2-binary 2.9.13
 - WhiteNoise 6.12.0
+- Bootstrap 5.3.9
 
 ## Запуск
 
@@ -41,6 +42,7 @@ docker compose up -d
 - `core/models.py` — модель заявки (ORM)
 - `core/views.py` — обработчики трёх функций
 - `core/templates/core/` — HTML-шаблоны страниц
-- `core/static/core/` — собственный CSS (site.css), файл лежит в образе
+- `core/static/core/vendor/` — Bootstrap 5.3.9 (CSS и JS), файлы лежат в образе
+- `core/static/core/css/theme.css` — тёмно-голубая тема поверх Bootstrap
 - `core/migrations/` — миграции схемы
 - `docker-compose.yml` — приложение и база PostgreSQL

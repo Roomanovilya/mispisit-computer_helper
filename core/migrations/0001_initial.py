@@ -17,7 +17,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('title', models.CharField(max_length=200, verbose_name='Тема заявки')),
                 ('description', models.TextField(blank=True, verbose_name='Описание')),
-                ('priority', models.CharField(default='Обычный', max_length=50, verbose_name='Приоритет')),
+                ('priority', models.CharField(choices=[('Обычный', 'Обычный'), ('Высокий', 'Высокий'), ('Критический', 'Критический')], default='Обычный', max_length=50, verbose_name='Приоритет')),
                 ('status', models.CharField(default='Новая', max_length=50, verbose_name='Статус')),
                 ('created_at', models.DateTimeField(auto_now_add=True, verbose_name='Дата создания')),
             ],

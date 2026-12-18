@@ -3,43 +3,43 @@
 {% block title %}Новая заявка{% endblock %}
 
 {% block content %}
-<h1>Новая заявка</h1>
-<p class="subtitle">Опишите проблему — заявка попадёт в общий список поддержки.</p>
+<h1 class="h3 mb-2">Новая заявка</h1>
+<p class="text-muted">Опишите проблему — заявка попадёт в общий список поддержки.</p>
 
 {% if error %}
-<div class="error">
-    <p><strong>Заявка не создана.</strong></p>
-    <p>{{ error }}</p>
+<div class="alert alert-danger" role="alert">
+    <strong>Заявка не создана.</strong> {{ error }}
 </div>
 {% endif %}
 
 <form method="post" action="{% url 'ticket_create' %}">
     {% csrf_token %}
 
-    <div class="field">
-        <label for="id_title">Тема заявки</label>
-        <input type="text" id="id_title" name="title" value="{{ form_data.title }}" maxlength="200">
-        <p class="field__hint">Не короче 5 символов. Тема видна в списке заявок.</p>
+    <div class="mb-3">
+        <label class="form-label" for="id_title">Тема заявки</label>
+        <input class="form-control" type="text" id="id_title" name="title"
+               value="{{ form_data.title }}" maxlength="200">
+        <div class="form-text">Не короче 5 символов. Тема видна в списке заявок.</div>
     </div>
 
-    <div class="field">
-        <label for="id_description">Описание проблемы</label>
-        <textarea id="id_description" name="description" rows="5">{{ form_data.description }}</textarea>
-        <p class="field__hint">Необязательное поле.</p>
+    <div class="mb-3">
+        <label class="form-label" for="id_description">Описание проблемы</label>
+        <textarea class="form-control" id="id_description" name="description" rows="5">{{ form_data.description }}</textarea>
+        <div class="form-text">Необязательное поле.</div>
     </div>
 
-    <div class="field">
-        <label for="id_priority">Приоритет</label>
-        <select id="id_priority" name="priority">
+    <div class="mb-4">
+        <label class="form-label" for="id_priority">Приоритет</label>
+        <select class="form-select" id="id_priority" name="priority">
             <option value="Обычный"{% if form_data.priority == "Обычный" %} selected{% endif %}>Обычный</option>
             <option value="Высокий"{% if form_data.priority == "Высокий" %} selected{% endif %}>Высокий</option>
             <option value="Критический"{% if form_data.priority == "Критический" %} selected{% endif %}>Критический</option>
         </select>
     </div>
 
-    <div class="actions">
-        <button class="button" type="submit">Создать заявку</button>
-        <a class="button button--secondary" href="{% url 'ticket_list' %}">Отмена</a>
+    <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" type="submit">Создать заявку</button>
+        <a class="btn btn-outline-secondary" href="{% url 'ticket_list' %}">Отмена</a>
     </div>
 </form>
 {% endblock %}

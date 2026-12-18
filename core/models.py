@@ -23,15 +23,15 @@ class Ticket(models.Model):
     @property
     def priority_class(self):
         return {
-            "Обычный": "badge-priority-normal",
-            "Высокий": "badge-priority-high",
-            "Критический": "badge-priority-critical",
-        }.get(self.priority, "badge-priority-normal")
+            "Обычный": "text-bg-secondary",
+            "Высокий": "text-bg-warning",
+            "Критический": "text-bg-danger",
+        }.get(self.priority, "text-bg-secondary")
 
     @property
     def status_class(self):
         return {
-            "Новая": "badge-status-new",
-            "В работе": "badge-status-work",
-            "Решена": "badge-status-done",
-        }.get(self.status, "badge-status-new")
+            "Новая": "text-bg-primary",
+            "В работе": "text-bg-info",
+            "Решена": "text-bg-success",
+        }.get(self.status, "text-bg-primary")
