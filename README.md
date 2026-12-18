@@ -12,13 +12,13 @@ Python 3.14.11, Django 6.0.11, Gunicorn и Docker
 Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper \
 Ветка: lab1 \
 Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper/pull/1 \
-Образ: https://hub.docker.com/r/romanovilya/mispisit-lab1/tags?name=0.0.1
+Образ: https://hub.docker.com/r/romanovilya/mispisit-computer_helper/tags?name=0.0.1
 
 Запуск контейнера: 
 
 ```text
-docker pull romanovilya/mispisit-lab1:0.0.1
-docker run --rm -p 8080:8080 romanovilya/mispisit-lab1:0.0.1
+docker pull romanovilya/mispisit-computer_helper:0.0.1
+docker run --rm -p 8080:8080 romanovilya/mispisit-computer_helper:0.0.1
 ```
 
 После запуска откройте в браузере http://localhost:8080.
