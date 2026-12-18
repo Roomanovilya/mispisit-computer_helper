@@ -5,6 +5,15 @@
 работ №2–3 на Django Templates и собственном файле стилей site.css. Данные
 по-прежнему хранятся в PostgreSQL.
 
+## Технологии
+
+- Python 3.14.11
+- Django 6.0.11
+- Gunicorn 24.1.1
+- PostgreSQL 18
+- psycopg2-binary 2.9.13
+- WhiteNoise 6.12.0
+
 ## Запуск
 
 Репозиторий: https://github.com/Roomanovilya/mispisit-lab1
