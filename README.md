@@ -13,8 +13,8 @@ Python 3.14.11, Django 6.0.11, PostgreSQL 18, psycopg2-binary 2.9.13, Gunicorn �
 Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper \
 Ветка: lab3 \
 Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper/pull/3 \
-Образ: romanovilya/mispisit-lab1:0.0.3 \
-Страница образа: https://hub.docker.com/r/romanovilya/mispisit-lab1 
+Образ: romanovilya/mispisit-computer_helper:0.0.3 \
+Страница образа: https://hub.docker.com/r/romanovilya/mispisit-computer_helper/tags?name=0.0.3 
 
 Запуск контейнера:
 ```text
