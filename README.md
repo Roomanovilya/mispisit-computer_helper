@@ -6,7 +6,7 @@ Computer Helper — система удалённой технической п�
 **Версия:** 0.0.3
 
 ## Стек
-Python 3.14.11, Django 6.0.11, Gunicorn 24.1.1, PostgreSQL 18, psycopg2-binary 2.9.13
+Python 3.14.11, Django 6.0.11, PostgreSQL 18, psycopg2-binary 2.9.13, Gunicorn и Docker
 
 ## Запуск
 
