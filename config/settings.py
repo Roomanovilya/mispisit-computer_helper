@@ -3,7 +3,7 @@ from pathlib import Path
 import urllib.parse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-SECRET_KEY = "django-insecure-lab1-demo-key"
+SECRET_KEY = "django-insecure-lab3-demo-key"
 DEBUG = True  
 ALLOWED_HOSTS = ["*"]
 
