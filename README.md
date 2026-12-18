@@ -1,48 +1,59 @@
 # Computer Helper — система удалённой технической поддержки
 
-Лабораторная работа №4 по дисциплине «Методы и средства проектирования
-информационных систем». Версия `0.0.4`: оформленный веб-интерфейс трёх функций
-работ №2–3 на Django Templates и Bootstrap 5.3.9. Данные
-по-прежнему хранятся в PostgreSQL.
+Computer Helper — система удалённой технической поддержки для регистрации обращений о проблемах с компьютером или ПО, просмотра заявок и их обработки инженерами. \
+В версии 0.0.4 оформлен веб-интерфейс трёх функций: Bootstrap 5.3.9, данные по-прежнему хранятся в PostgreSQL.
 
-## Технологии
+**Версия:** 0.0.4
 
-- Python 3.14.11
-- Django 6.0.11
-- Gunicorn 24.1.1
-- PostgreSQL 18
-- psycopg2-binary 2.9.13
-- WhiteNoise 6.12.0
-- Bootstrap 5.3.9
+## Стек
+Python 3.14.11, Django 6.0.11, Gunicorn 24.1.1, PostgreSQL 18, psycopg2-binary 2.9.13, WhiteNoise 6.12.0, Bootstrap 5.3.9
 
 ## Запуск
 
-Репозиторий: https://github.com/Roomanovilya/mispisit-lab1
-Ветка: lab4
-Pull Request: https://github.com/Roomanovilya/mispisit-lab1/pull/4
-Образ: romanovilya/mispisit-lab1:0.0.4
+Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper2 \
+Ветка: lab4 \
+Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper2/pull/13 \
+Образ: romanovilya/mispisit-lab1:0.0.4 
 
-git clone -b lab4 https://github.com/Roomanovilya/mispisit-lab1
-cd mispisit-lab1
+Запуск контейнера:
+```text
+git clone -b lab4 https://github.com/Roomanovilya/mispisit-computer_helper2
+cd mispisit-computer_helper2
 docker compose up -d
+```
 
-После запуска открыть в браузере: http://localhost:8080
+После запуска откройте в браузере http://localhost:8080.
 
-## Экраны версии 0.0.4
+## Реализованные страницы
 
-- `/` — главная: версия, статистика и переходы к функциям;
-- `/tickets` — список заявок из базы (пустое состояние и таблица);
-- `/tickets/new` — форма создания заявки с проверкой темы;
-- `/tickets/<id>` — карточка заявки;
-- `/tickets/999999` — страница отказа (заявки с таким номером нет).
+- `/` — главная страница: версия, статистика по заявкам и переходы к функциям.
+- `/tickets` — список заявок из базы; для пустой базы предусмотрено отдельное состояние.
+- `/tickets/new` — форма создания заявки с проверкой темы (не короче 5 символов).
+- `/tickets/<id>` — карточка заявки с описанием, приоритетом, статусом и датой создания.
+- `/tickets/999999` — страница отказа, если заявки с таким номером нет.
+
+## Интерфейс
+
+Интерфейс находится в том же Django-приложении и использует шаблоны Django. \
+Оформление собрано на Bootstrap 5.3.9; файлы библиотеки лежат в образе.
+
+## Хранение данных
+
+Заявки хранятся в PostgreSQL. Сервис `db` использует именованный том `dbdata`. \
+Структура таблицы создаётся автоматически миграцией при старте приложения. \
+После `docker compose down` и `docker compose up -d` записи сохраняются.
 
 ## Структура
 
-- `config/` — настройки Django
-- `core/models.py` — модель заявки (ORM)
-- `core/views.py` — обработчики трёх функций
-- `core/templates/core/` — HTML-шаблоны страниц
-- `core/static/core/vendor/` — Bootstrap 5.3.9 (CSS и JS), файлы лежат в образе
-- `core/static/core/css/theme.css` — тёмно-голубая тема поверх Bootstrap
-- `core/migrations/` — миграции схемы
-- `docker-compose.yml` — приложение и база PostgreSQL
+- `Dockerfile` — сборка Docker-образа: зависимости, сборка статики, миграции и запуск Gunicorn.
+- `docker-compose.yml` — сервисы `app` и `db`, подключение к базе и том `dbdata`.
+- `requirements.txt` — зависимости приложения с зафиксированными версиями.
+- `config/` — настройки Django-проекта, маршруты и WSGI-точка входа.
+- `core/models.py` — модель заявки `Ticket`.
+- `core/views.py` — обработчики страниц.
+- `core/context_processors.py` — передаёт название и версию приложения во все шаблоны.
+- `core/migrations/` — миграции схемы базы.
+- `core/templates/core/` — HTML-шаблоны страниц.
+- `core/static/core/vendor/` — Bootstrap 5.3.9 (CSS и JS).
+- `core/static/core/css/theme.css` — тёмно-синяя тема поверх Bootstrap.
+- `manage.py` — служебная точка входа Django.
