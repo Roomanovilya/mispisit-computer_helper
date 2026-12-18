@@ -7,4 +7,5 @@ db.sqlite3
 staticfiles
 docs
 *.docx
+backup
 README.md

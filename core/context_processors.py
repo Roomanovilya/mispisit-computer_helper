@@ -2,7 +2,6 @@ from django.conf import settings
 
 
 def app_info(request):
-    """Название, версия и число непрочитанных уведомлений для шапки."""
     unread_events = 0
     try:
         from .models import Event

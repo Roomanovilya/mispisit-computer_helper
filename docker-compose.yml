@@ -2,7 +2,7 @@ name: mispisit-romanov
 
 services:
   app:
-    image: romanovilya/mispisit-lab1:0.0.5
+    image: romanovilya/mispisit-lab1:0.0.6
     ports:
       - "8080:8080"
     environment:
@@ -24,6 +24,28 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+  backup:
+    image: postgres:18
+    profiles: ["tools"]
+    environment:
+      PGPASSWORD: computer_helper_lab3
+    volumes:
+      - ./backup:/backup
+    command: pg_dump -h db -U computer_helper -d computer_helper --clean --if-exists -f /backup/app.sql
+    depends_on:
+      db:
+        condition: service_healthy
+  restore:
+    image: postgres:18
+    profiles: ["tools"]
+    environment:
+      PGPASSWORD: computer_helper_lab3
+    volumes:
+      - ./backup:/backup
+    command: psql -h db -U computer_helper -d computer_helper -f /backup/app.sql
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   dbdata:

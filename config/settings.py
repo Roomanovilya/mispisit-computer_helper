@@ -5,10 +5,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 APP_NAME = "Computer Helper"
-APP_VERSION = "0.0.5"
+APP_VERSION = "0.0.6"
 
 SECRET_KEY = os.environ.get(
-    "SECRET_KEY", "django-insecure-lab5-demo-key"
+    "SECRET_KEY", "django-insecure-lab6-demo-key"
 )
 
 

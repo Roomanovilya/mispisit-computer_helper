@@ -37,6 +37,16 @@
         </select>
     </div>
 
+    <div class="mb-4">
+        <label class="form-label" for="id_category">Категория</label>
+        <select class="form-select" id="id_category" name="category">
+            {% for value, label in category_choices %}
+            <option value="{{ value }}"{% if form_data.category == value %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <div class="form-text">Категория видна в списке и карточке заявки.</div>
+    </div>
+
     <div class="d-flex flex-wrap gap-2">
         <button class="btn btn-primary" type="submit">Создать заявку</button>
         <a class="btn btn-outline-secondary" href="{% url 'ticket_list' %}">Отмена</a>

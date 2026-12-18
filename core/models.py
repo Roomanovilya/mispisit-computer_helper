@@ -7,12 +7,22 @@ class Ticket(models.Model):
         ("Высокий", "Высокий"),
         ("Критический", "Критический"),
     ]
+    CATEGORY_CHOICES = [
+        ("Оборудование", "Оборудование"),
+        ("Программное обеспечение", "Программное обеспечение"),
+        ("Сеть", "Сеть"),
+        ("Другое", "Другое"),
+    ]
 
     title = models.CharField(max_length=200, verbose_name="Тема заявки")
     description = models.TextField(blank=True, verbose_name="Описание")
     priority = models.CharField(
         max_length=50, default="Обычный", choices=PRIORITY_CHOICES,
         verbose_name="Приоритет",
+    )
+    category = models.CharField(
+        max_length=50, default="Другое", choices=CATEGORY_CHOICES,
+        verbose_name="Категория",
     )
     status = models.CharField(max_length=50, default="Новая", verbose_name="Статус")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
@@ -38,7 +48,6 @@ class Ticket(models.Model):
 
 
 class Event(models.Model):
-    """Событие системы — уведомление о действии с заявкой."""
 
     KIND_TICKET_CREATED = "ticket_created"
     KIND_CHOICES = [

@@ -7,7 +7,6 @@ MIN_TITLE_LENGTH = 5
 
 
 def index(request):
-    """Главный экран версии 0.0.5: статистика, последнее уведомление и ссылки."""
     tickets = Ticket.objects.all()
     return render(request, "core/index.html", {
         "total": tickets.count(),
@@ -18,13 +17,11 @@ def index(request):
 
 
 def ticket_list(request):
-    """Функция 1: список заявок из базы."""
     tickets = Ticket.objects.all()
     return render(request, "core/ticket_list.html", {"tickets": tickets})
 
 
 def ticket_detail(request, ticket_id):
-    """Функция 2: карточка заявки; отсутствие записи — страница отказа."""
     try:
         ticket = Ticket.objects.get(id=ticket_id)
     except Ticket.DoesNotExist:
@@ -37,8 +34,12 @@ def ticket_detail(request, ticket_id):
 
 
 def ticket_create(request):
-    """Функция 3: форма создания заявки; создаёт событие-уведомление."""
-    form_data = {"title": "", "description": "", "priority": "Обычный"}
+    form_data = {
+        "title": "",
+        "description": "",
+        "priority": "Обычный",
+        "category": "Другое",
+    }
     error = None
 
     if request.method == "POST":
@@ -46,6 +47,7 @@ def ticket_create(request):
             "title": request.POST.get("title", "").strip(),
             "description": request.POST.get("description", "").strip(),
             "priority": request.POST.get("priority", "Обычный").strip() or "Обычный",
+            "category": request.POST.get("category", "Другое").strip() or "Другое",
         }
 
         if not form_data["title"]:
@@ -54,11 +56,14 @@ def ticket_create(request):
             error = f"Тема должна содержать минимум {MIN_TITLE_LENGTH} символов."
         elif form_data["priority"] not in dict(Ticket.PRIORITY_CHOICES):
             error = "Выберите приоритет из списка."
+        elif form_data["category"] not in dict(Ticket.CATEGORY_CHOICES):
+            error = "Выберите категорию из списка."
         else:
             ticket = Ticket.objects.create(
                 title=form_data["title"],
                 description=form_data["description"],
                 priority=form_data["priority"],
+                category=form_data["category"],
             )
             Event.objects.create(
                 ticket=ticket,
@@ -69,11 +74,11 @@ def ticket_create(request):
     return render(request, "core/ticket_form.html", {
         "error": error,
         "form_data": form_data,
+        "category_choices": Ticket.CATEGORY_CHOICES,
     })
 
 
 def event_list(request):
-    """Экран уведомлений о событиях системы."""
     events = Event.objects.select_related("ticket").order_by("-created_at")
     return render(request, "core/events.html", {
         "events": events,
@@ -83,7 +88,6 @@ def event_list(request):
 
 @require_POST
 def event_mark_read(request, event_id):
-    """Отметить уведомление прочитанным."""
     event = get_object_or_404(Event, id=event_id)
     event.status = Event.STATUS_READ
     event.save(update_fields=["status"])

@@ -19,6 +19,7 @@
                 <th scope="col">№</th>
                 <th scope="col">Тема</th>
                 <th scope="col">Приоритет</th>
+                <th scope="col">Категория</th>
                 <th scope="col">Статус</th>
                 <th scope="col">Создана</th>
                 <th scope="col"><span class="visually-hidden">Действия</span></th>
@@ -35,6 +36,7 @@
                     {% endif %}
                 </td>
                 <td><span class="badge {{ t.priority_class }}">{{ t.priority }}</span></td>
+                <td>{{ t.category }}</td>
                 <td><span class="badge {{ t.status_class }}">{{ t.status }}</span></td>
                 <td class="text-nowrap text-muted">{{ t.created_at|date:"d.m.Y H:i" }}</td>
                 <td class="text-end">
