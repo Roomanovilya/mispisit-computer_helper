@@ -1,0 +1,60 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ app_name }}{% endblock %} — Computer Helper</title>
+    <link rel="stylesheet" href="{% static 'core/vendor/bootstrap.min.css' %}">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-semibold" href="{% url 'index' %}">
+            Computer Helper
+            <span class="badge text-bg-light ms-2 align-middle">версия {{ app_version }}</span>
+        </a>
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Переключить навигацию">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto gap-lg-1">
+                <li class="nav-item">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'index' %} active{% endif %}"
+                       href="{% url 'index' %}"
+                       {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'ticket_list' or request.resolver_match.url_name == 'ticket_detail' %} active{% endif %}"
+                       href="{% url 'ticket_list' %}"
+                       {% if request.resolver_match.url_name == 'ticket_list' or request.resolver_match.url_name == 'ticket_detail' %}aria-current="page"{% endif %}>Заявки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link{% if request.resolver_match.url_name == 'ticket_create' %} active{% endif %}"
+                       href="{% url 'ticket_create' %}"
+                       {% if request.resolver_match.url_name == 'ticket_create' %}aria-current="page"{% endif %}>Новая заявка</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</main>
+
+<footer class="border-top bg-white py-3">
+    <div class="container text-center text-muted small">
+        Computer Helper — система удалённой технической поддержки
+    </div>
+</footer>
+
+<script src="{% static 'core/vendor/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>

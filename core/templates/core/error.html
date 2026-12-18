@@ -1,0 +1,19 @@
+{% extends "core/base.html" %}
+
+{% block title %}Отказ — {{ error_title }}{% endblock %}
+
+{% block content %}
+<h1 class="h3 mb-3">Отказ в операции</h1>
+
+<div class="alert alert-danger" role="alert">
+    <h2 class="alert-heading h5">{{ error_title }}</h2>
+    <p class="mb-0">{{ error_message }}</p>
+</div>
+
+<p class="text-muted">Операция отклонена: новая запись не создана, сохранённые данные не изменены.</p>
+
+<div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'ticket_list' %}">Вернуться к списку</a>
+    <a class="btn btn-primary" href="{% url 'index' %}">На главную</a>
+</div>
+{% endblock %}
