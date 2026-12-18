@@ -1,12 +1,12 @@
 # Computer Helper — система удалённой технической поддержки
 
 Computer Helper — система удалённой технической поддержки для регистрации обращений о проблемах с компьютером или ПО, просмотра заявок и их обработки инженерами. \
-В версии 0.0.4 оформлен веб-интерфейс трёх функций: Bootstrap 5.3.9, данные по-прежнему хранятся в PostgreSQL.
+В версии 0.0.4 оформлен веб-интерфейс трёх функций: Bootstrap 5.3.9 с темой Bootswatch United 5.3.8, данные по-прежнему хранятся в PostgreSQL.
 
 **Версия:** 0.0.4
 
 ## Стек
-Python 3.14.11, Django 6.0.11, PostgreSQL 18, psycopg2-binary 2.9.13, WhiteNoise 6.12.0, Bootstrap 5.3.9, Gunicorn и Docker
+Python 3.14.11, Django 6.0.11, PostgreSQL 18, psycopg2-binary 2.9.13, WhiteNoise 6.12.0, Bootstrap 5.3.9, Bootswatch United 5.3.8, Gunicorn и Docker
 
 ## Запуск
 
@@ -35,7 +35,7 @@ docker compose up -d
 ## Интерфейс
 
 Интерфейс находится в том же Django-приложении и использует шаблоны Django. \
-Оформление собрано на Bootstrap 5.3.9; файлы библиотеки лежат в образе.
+Оформление собрано на Bootstrap 5.3.9 с темой Bootswatch United 5.3.8; файлы библиотеки лежат в образе.
 
 ## Хранение данных
 
@@ -54,6 +54,5 @@ docker compose up -d
 - `core/context_processors.py` — передаёт название и версию приложения во все шаблоны.
 - `core/migrations/` — миграции схемы базы.
 - `core/templates/core/` — HTML-шаблоны страниц.
-- `core/static/core/vendor/` — Bootstrap 5.3.9 (CSS и JS).
-- `core/static/core/css/theme.css` — тёмно-синяя тема поверх Bootstrap.
+- `core/static/core/vendor/` — Bootstrap 5.3.9 (JS) и Bootswatch United 5.3.8 (CSS).
 - `manage.py` — служебная точка входа Django.
