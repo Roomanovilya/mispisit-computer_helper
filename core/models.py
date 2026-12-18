@@ -13,6 +13,11 @@ class Ticket(models.Model):
         ("Сеть", "Сеть"),
         ("Другое", "Другое"),
     ]
+    STATUS_CHOICES = [
+        ("Новая", "Новая"),
+        ("В работе", "В работе"),
+        ("Решена", "Решена"),
+    ]
 
     title = models.CharField(max_length=200, verbose_name="Тема заявки")
     description = models.TextField(blank=True, verbose_name="Описание")

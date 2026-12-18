@@ -30,7 +30,10 @@ def ticket_detail(request, ticket_id):
             "error_title": "Заявка не найдена",
             "error_message": f"Заявки с номером {ticket_id} нет в базе.",
         }, status=404)
-    return render(request, "core/ticket_detail.html", {"ticket": ticket})
+    return render(request, "core/ticket_detail.html", {
+        "ticket": ticket,
+        "status_choices": Ticket.STATUS_CHOICES,
+    })
 
 
 def ticket_create(request):
@@ -92,3 +95,20 @@ def event_mark_read(request, event_id):
     event.status = Event.STATUS_READ
     event.save(update_fields=["status"])
     return redirect("event_list")
+
+
+@require_POST
+def ticket_set_status(request, ticket_id):
+    ticket = get_object_or_404(Ticket, id=ticket_id)
+    new_status = request.POST.get("status", "").strip()
+
+    if new_status not in dict(Ticket.STATUS_CHOICES):
+        return render(request, "core/error.html", {
+            "error_code": "400",
+            "error_title": "Недопустимый статус",
+            "error_message": f"Статус «{new_status}» не входит в список допустимых.",
+        }, status=400)
+
+    ticket.status = new_status
+    ticket.save(update_fields=["status"])
+    return redirect("ticket_detail", ticket_id=ticket.id)
