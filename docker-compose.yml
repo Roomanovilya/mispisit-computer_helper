@@ -1,0 +1,51 @@
+name: mispisit-romanov
+
+services:
+  app:
+    image: romanovilya/mispisit-computer_helper:0.0.6
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgres://computer_helper:computer_helper_lab3@db:5432/computer_helper
+      DJANGO_DEBUG: "0"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: computer_helper
+      POSTGRES_PASSWORD: computer_helper_lab3
+      POSTGRES_DB: computer_helper
+    volumes:
+      - dbdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U computer_helper -d computer_helper"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  backup:
+    image: postgres:18
+    profiles: ["tools"]
+    environment:
+      PGPASSWORD: computer_helper_lab3
+    volumes:
+      - ./backup:/backup
+    command: pg_dump -h db -U computer_helper -d computer_helper --clean --if-exists -f /backup/app.sql
+    depends_on:
+      db:
+        condition: service_healthy
+  restore:
+    image: postgres:18
+    profiles: ["tools"]
+    environment:
+      PGPASSWORD: computer_helper_lab3
+    volumes:
+      - ./backup:/backup
+    command: psql -h db -U computer_helper -d computer_helper -f /backup/app.sql
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
