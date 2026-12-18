@@ -30,14 +30,14 @@ Python 3.14.11, Django 6.0.11, PostgreSQL 18, psycopg2-binary 2.9.13, WhiteNoise
 
 ## Запуск
 
-Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper2 \
+Репозиторий: https://github.com/Roomanovilya/mispisit-computer_helper \
 Ветка: lab6 \
-Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper2/pull/15 \
-Образ: romanovilya/mispisit-lab1:0.0.6
+Pull Request: https://github.com/Roomanovilya/mispisit-computer_helper/pull/6 \
+Образ: [romanovilya/mispisit-computer_helper:0.0.6](https://hub.docker.com/r/romanovilya/mispisit-computer_helper/tags?name=0.0.6)
 Запуск контейнера:
 ```text
-git clone -b lab5 https://github.com/Roomanovilya/mispisit-computer_helper2
-cd mispisit-computer_helper2
+git clone -b lab5 https://github.com/Roomanovilya/mispisit-computer_helper
+cd mispisit-computer_helper
 docker compose up -d
 ```
 
